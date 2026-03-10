@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Premium Design & Development</title>
+    
+    <!-- Google Fonts for Sophisticated Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS for rapid UI development -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration & Custom Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        'brand-light': '#fcfcfc',
+                        'brand-dark': '#1a1a1a',
+                        'brand-gray': '#f3f4f6',
+                        'brand-muted': '#6b7280'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Masonry Setup */
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Smooth Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Image Hover Effect */
+        .project-card overflow-hidden img {
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .project-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Custom selection color */
+        ::selection {
+            background-color: #1a1a1a;
+            color: #fcfcfc;
+        }
+    </style>
+</head>
+<body class="bg-brand-light text-brand-dark font-sans antialiased selection:bg-brand-dark selection:text-brand-light">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 bg-brand-light/80 backdrop-blur-md border-b border-brand-gray transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="font-serif text-2xl font-semibold tracking-tight">Peitian.</a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
+                    <a href="#about" class="hover:text-brand-muted transition-colors">About</a>
+                    <a href="#experience" class="hover:text-brand-muted transition-colors">Experience</a>
+                    <a href="#contact" class="hover:text-brand-muted transition-colors">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-brand-dark focus:outline-none" id="mobile-menu-btn">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Panel -->
+        <div class="md:hidden hidden bg-brand-light border-b border-brand-gray absolute w-full" id="mobile-menu">
+            <div class="px-6 py-4 space-y-4 text-center text-lg font-medium">
+                <a href="#about" class="block hover:text-brand-muted mobile-link">About</a>
+                <a href="#experience" class="block hover:text-brand-muted mobile-link">Experience</a>
+                <a href="#contact" class="block hover:text-brand-muted mobile-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-40 pb-24 md:pt-52 md:pb-32 px-6 lg:px-12 max-w-7xl mx-auto min-h-[90vh] flex flex-col justify-center">
+        <div class="reveal max-w-4xl">
+            <p class="text-brand-muted text-sm md:text-base tracking-[0.2em] uppercase mb-6 font-medium">Education Consultant & Tech Enthusiast</p>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.1] font-semibold tracking-tight mb-8">
+                Empowering futures <br class="hidden md:block">
+                through <span class="italic font-light text-brand-muted">education</span>.
+            </h1>
+            <p class="text-lg md:text-xl text-brand-muted max-w-2xl font-light leading-relaxed mb-12">
+                I am You Peitian, an experienced education consultant specializing in study abroad planning and a Master's student in Emerging Technology for Future Workforce.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="#experience" class="px-8 py-4 bg-brand-dark text-brand-light rounded-full text-sm font-medium hover:bg-black transition-colors flex items-center gap-2 group">
+                    View My Experience
+                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#contact" class="px-8 py-4 bg-transparent border border-brand-gray rounded-full text-sm font-medium hover:border-brand-dark transition-colors">
+                    Get in Touch
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-start">
+                <div class="lg:col-span-5">
+                    <h2 class="font-serif text-4xl md:text-5xl mb-6">About Me</h2>
+                    <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Portrait" class="w-full aspect-[4/5] object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-700">
+                </div>
+                <div class="lg:col-span-7 lg:pt-12">
+                    <p class="text-xl md:text-2xl font-serif leading-relaxed mb-8">
+                        "Education is the passport to the future, for tomorrow belongs to those who prepare for it today."
+                    </p>
+                    <div class="space-y-6 text-brand-muted font-light leading-relaxed">
+                        <p>
+                            With a solid foundation in educational consulting and a passion for modern technology, I specialize in bridging the gap between students' current capabilities and their future aspirations. I have a proven track record of helping students navigate complex study abroad plans, specifically for AP, A-LEVEL, IELTS, and TOEFL preparation.
+                        </p>
+                        <p>
+                            I am currently pursuing my Master's degree in Emerging Technology for Future Workforce at The Education University of Hong Kong. My approach combines personalized consulting with a forward-looking perspective on how technology will shape future careers. I'm also an effective communicator equipped with IELTS 6.0 certification, Level 2A Mandarin proficiency, and a background in campus leadership.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-12">
+                        <h3 class="text-sm tracking-widest uppercase text-brand-dark font-semibold mb-6">Core Competencies</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2 border border-brand-gray rounded-full text-sm">Study Abroad Consulting</span>
+                            <span class="px-4 py-2 border border-brand-gray rounded-full text-sm">Client Relationship Mgmt.</span>
+                            <span class="px-4 py-2 border border-brand-gray rounded-full text-sm">Educational Planning</span>
+                            <span class="px-4 py-2 border border-brand-gray rounded-full text-sm">IELTS/TOEFL Strategy</span>
+                            <span class="px-4 py-2 border border-brand-gray rounded-full text-sm">Emerging Technologies</span>
+                            <span class="px-4 py-2 border border-brand-gray rounded-full text-sm">Cross-cultural Communication</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section id="experience" class="py-24 md:py-32 px-6 lg:px-12 bg-brand-light">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-16 reveal">
+                <div>
+                    <h2 class="font-serif text-4xl md:text-5xl mb-4">Experience & Education</h2>
+                    <p class="text-brand-muted font-light max-w-md">My academic background and professional journey in educational consulting.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Work Experience -->
+                <div class="reveal">
+                    <h3 class="text-2xl font-serif mb-8 flex items-center gap-3"><i data-lucide="briefcase" class="text-brand-muted"></i> Professional Journey</h3>
+                    
+                    <div class="space-y-12 border-l border-brand-gray ml-3 pl-8 relative">
+                        <!-- Job 1 -->
+                        <div class="relative">
+                            <div class="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-brand-dark border-4 border-brand-light"></div>
+                            <span class="text-sm text-brand-muted tracking-wider uppercase font-medium">2024.04 - 2025.05</span>
+                            <h4 class="text-xl font-medium mt-2">Course Consultant</h4>
+                            <p class="text-brand-dark font-medium mb-3">Nanjing Chaoxue Education Group</p>
+                            <p class="text-brand-muted font-light leading-relaxed text-sm">
+                                Managed client invitations for students with study abroad plans. Assessed financial and academic capabilities to tailor overseas test prep courses (IELTS/TOEFL). Optimized student learning experiences, maintained client relations to drive renewals and referrals, and expertly diagnosed core needs to customize study plans resulting in high conversion rates.
+                            </p>
+                        </div>
+
+                        <!-- Job 2 -->
+                        <div class="relative">
+                            <div class="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-brand-gray border-4 border-brand-light"></div>
+                            <span class="text-sm text-brand-muted tracking-wider uppercase font-medium">2023.09 - 2024.03</span>
+                            <h4 class="text-xl font-medium mt-2">Course Consultant, Test Prep Center</h4>
+                            <p class="text-brand-dark font-medium mb-3">Xin Tong International Education Group</p>
+                            <p class="text-brand-muted font-light leading-relaxed text-sm">
+                                Connected with prospective study abroad students and parents to evaluate needs and devise customized AP/A-LEVEL and language course strategies. Excelled in demand mining through multi-channel communication, successfully resolving client concerns to facilitate enrollment, while closely coordinating with the teaching team to guarantee service quality.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="reveal delay-100">
+                    <h3 class="text-2xl font-serif mb-8 flex items-center gap-3"><i data-lucide="graduation-cap" class="text-brand-muted"></i> Academic Background</h3>
+                    
+                    <div class="space-y-12 border-l border-brand-gray ml-3 pl-8 relative">
+                        <!-- Edu 1 -->
+                        <div class="relative">
+                            <div class="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-brand-dark border-4 border-brand-light"></div>
+                            <span class="text-sm text-brand-muted tracking-wider uppercase font-medium">2025.09 - 2026.06</span>
+                            <h4 class="text-xl font-medium mt-2">Master's Degree</h4>
+                            <p class="text-brand-dark font-medium mb-3">The Education University of Hong Kong</p>
+                            <p class="text-brand-muted font-light leading-relaxed text-sm">
+                                Majoring in Emerging Technology for Future Workforce. Focusing on the intersection of modern technological advancements and human capital development.
+                            </p>
+                        </div>
+
+                        <!-- Edu 2 -->
+                        <div class="relative">
+                            <div class="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-brand-gray border-4 border-brand-light"></div>
+                            <span class="text-sm text-brand-muted tracking-wider uppercase font-medium">2016.09 - 2020.06</span>
+                            <h4 class="text-xl font-medium mt-2">Bachelor's Degree</h4>
+                            <p class="text-brand-dark font-medium mb-3">Nanjing Audit University Jinshen College</p>
+                            <p class="text-brand-muted font-light leading-relaxed text-sm">
+                                Majored in Insurance. Actively participated in campus life, recognized as Outstanding President and Student Cadre. Winner of the campus "Golden Microphone" competition.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 md:py-32 bg-brand-dark text-brand-light px-6 lg:px-12 rounded-t-[3rem] md:rounded-t-[5rem]">
+        <div class="max-w-7xl mx-auto reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+                
+                <!-- Contact Info -->
+                <div>
+                    <h2 class="font-serif text-5xl md:text-6xl mb-8">Let's connect.</h2>
+                    <p class="text-gray-400 font-light text-lg mb-12 max-w-md">
+                        Whether you need professional education consulting, study abroad planning, or just want to discuss emerging tech, feel free to reach out.
+                    </p>
+                    
+                    <a href="mailto:1587889045@qq.com" class="block text-2xl md:text-3xl font-serif hover:text-gray-300 transition-colors mb-12">
+                        1587889045@qq.com
+                    </a>
+
+                    <div class="space-y-4 text-sm font-medium text-gray-400">
+                        <p class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                            123456789
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            Hong Kong / Nanjing
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div>
+                    <form onsubmit="event.preventDefault();" class="space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-2">
+                                <label for="name" class="text-sm font-medium text-gray-400">Name</label>
+                                <input type="text" id="name" class="w-full bg-transparent border-b border-gray-700 py-2 focus:outline-none focus:border-brand-light transition-colors text-brand-light" placeholder="Your Name">
+                            </div>
+                            <div class="space-y-2">
+                                <label for="email" class="text-sm font-medium text-gray-400">Email</label>
+                                <input type="email" id="email" class="w-full bg-transparent border-b border-gray-700 py-2 focus:outline-none focus:border-brand-light transition-colors text-brand-light" placeholder="your@email.com">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="service" class="text-sm font-medium text-gray-400">Inquiry Type</label>
+                            <select id="service" class="w-full bg-transparent border-b border-gray-700 py-2 focus:outline-none focus:border-brand-light transition-colors text-brand-light appearance-none rounded-none">
+                                <option value="" class="bg-brand-dark text-gray-400">Select an inquiry type...</option>
+                                <option value="study_abroad" class="bg-brand-dark">Study Abroad Consulting</option>
+                                <option value="language_test" class="bg-brand-dark">Language Test Planning</option>
+                                <option value="tech_collab" class="bg-brand-dark">Tech / Education Collaboration</option>
+                                <option value="other" class="bg-brand-dark">Other</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="message" class="text-sm font-medium text-gray-400">Message</label>
+                            <textarea id="message" rows="4" class="w-full bg-transparent border-b border-gray-700 py-2 focus:outline-none focus:border-brand-light transition-colors text-brand-light resize-none" placeholder="How can I help you?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full md:w-auto px-10 py-4 bg-brand-light text-brand-dark rounded-full font-medium hover:bg-gray-200 transition-colors flex items-center justify-center gap-2 group">
+                            Send Message
+                            <i data-lucide="send" class="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-gray-500 py-8 px-6 lg:px-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-sm">© <span id="year"></span> You Peitian. All rights reserved.</p>
+            
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-brand-light transition-colors">
+                    <span class="sr-only">Twitter</span>
+                    <i data-lucide="twitter" class="w-5 h-5"></i>
+                </a>
+                <a href="#" class="hover:text-brand-light transition-colors">
+                    <span class="sr-only">Dribbble</span>
+                    <i data-lucide="dribbble" class="w-5 h-5"></i>
+                </a>
+                <a href="#" class="hover:text-brand-light transition-colors">
+                    <span class="sr-only">LinkedIn</span>
+                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                </a>
+                <a href="#" class="hover:text-brand-light transition-colors">
+                    <span class="sr-only">GitHub</span>
+                    <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Set Current Year in Footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Reveal Animation using Intersection Observer
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+
+        // Navbar blur effect on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-sm');
+                navbar.style.backgroundColor = 'rgba(252, 252, 252, 0.9)';
+            } else {
+                navbar.classList.remove('shadow-sm');
+                navbar.style.backgroundColor = 'rgba(252, 252, 252, 0.8)';
+            }
+        });
+    </script>
+</body>
+</html>
